@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using NewPowerSupply.Geenprints.Pins;
 
 public abstract class NodeConfig : MonoBehaviour
 {
@@ -43,6 +44,8 @@ public abstract class NodeConfig : MonoBehaviour
 
     public object GetDataInputPinValue(Node node, int pinIndex)
     {
+        GreenprintsUIData uIData = GreenprintsUIAssetReferences.Instance.GreenprintsUIData;
+
         object value = null;
 
         DataInputPin input = (DataInputPin)node.Pins[pinIndex];
@@ -50,8 +53,7 @@ public abstract class NodeConfig : MonoBehaviour
 
         if (output == null)
         {
-            Type type = Type.GetType(input.GreenprintsValueType.ValueName);
-            value = type.IsValueType ? Activator.CreateInstance(type) : null;
+            value = PinUtility.GetPinValueFromInputField(input, uIData);
         }
         else
         {

@@ -207,8 +207,7 @@ VisualElement {
     margin-left: 5px;
     margin-bottom: 5px;
     margin-right: 5px;
-    justify-content: center;
-    align-items: center;
+    align-items: stretch;
 }
 
 .node-pin {
@@ -228,6 +227,9 @@ VisualElement {
     color: rgb(200, 200, 200);
     font-size: 18px;
     -unity-background-image-tint-color: rgba(255, 255, 255, 0.51);
+}
+
+.node-pin-input-field {
 }
 
 .pin-connection-point {

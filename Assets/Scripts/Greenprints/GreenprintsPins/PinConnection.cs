@@ -232,7 +232,7 @@ public class PinConnectionPinTitle : PinConnectionPointElement
     public override Vector2 GetPointElementPosition()
     {
         //return GreenprintsUIController.GetCanvasPosition(PointTitle.worldBound.center, Vector2.zero);
-        return DragAndDropUtility.GetCanvasPosition(
+        return DragAndDropUtility.ChangePositionFromScrollView(
               PointTitle.worldBound.center
             , Vector2.zero
             , GreenprintsUIController.CanvasScroller

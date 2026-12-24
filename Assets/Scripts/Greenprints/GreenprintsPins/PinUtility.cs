@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using NewPowerSupply.UI.UIGreenprints;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace NewPowerSupply.Geenprints.Pins
 {
@@ -101,7 +102,7 @@ namespace NewPowerSupply.Geenprints.Pins
 
             if (isChangeIcon)
             {
-                PinUIUtility.SetPinIcon(pin, uIData, valueTypesData);
+                PinUIUtility.ReconfigPinContainer(pin, uIData, valueTypesData);
             }
         }
 
@@ -124,7 +125,7 @@ namespace NewPowerSupply.Geenprints.Pins
 
             if (isChangeIcon)
             {
-                PinUIUtility.SetPinIcon(pin, uIData, valueTypesData);
+                PinUIUtility.ReconfigPinContainer(pin, uIData, valueTypesData);
             }
         }
 
@@ -147,7 +148,7 @@ namespace NewPowerSupply.Geenprints.Pins
 
             if (isChangeIcon)
             {
-                PinUIUtility.SetPinIcon(pin, uIData, valueTypesData);
+                PinUIUtility.ReconfigPinContainer(pin, uIData, valueTypesData);
             }
         }
 
@@ -170,7 +171,7 @@ namespace NewPowerSupply.Geenprints.Pins
 
             if (isChangeIcon)
             {
-                PinUIUtility.SetPinIcon(pin, uIData, valueTypesData);
+                PinUIUtility.ReconfigPinContainer(pin, uIData, valueTypesData);
             }
         }
 
@@ -224,6 +225,33 @@ namespace NewPowerSupply.Geenprints.Pins
                     RemovePinWire(outputPin, pinConnectionIndex, uIData, valueTypesData);
                 }
             }
+        }
+
+        public static object GetPinValueFromInputField(Pin inputPin, GreenprintsUIData uIData)
+        {
+            BindableElement field = PinUIUtility.GetPinInputField(inputPin, uIData);
+
+            if (field is IntegerField integerField)
+            {
+                return integerField.value;
+            }
+
+            if (field is FloatField floatField)
+            {
+                return floatField.value;
+            }
+
+            if (field is Toggle toggle)
+            {
+                return toggle.value;
+            }
+
+            if (field is TextField textField)
+            {
+                return textField.value;
+            }
+
+            return null;
         }
     }
 }

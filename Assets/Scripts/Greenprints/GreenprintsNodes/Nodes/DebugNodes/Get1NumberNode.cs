@@ -12,7 +12,7 @@ public class Get1NumberNode : NodeConfig
     {
         return new List<Pin>()
         {
-            new DataOutputPin("1" , owner, Greenprints, valueTypesData.FloatValue)
+            new DataOutputPin("1" , owner, Greenprints, valueTypesData.IntValue)
         };
     }
 }

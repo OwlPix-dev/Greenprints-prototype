@@ -29,11 +29,19 @@ MonoBehaviour:
   _nodePinContainerClassName: node-pin-continer
   _nodePinClassName: node-pin
   _nodePinNameClassName: node-pin-name
+  _nodePinInputFieldClassName: .node-pin-input-field
+  _nodePinsZoneBgColor: {r: 0.25882354, g: 0.25882354, b: 0.25882354, a: 1}
+  _nodePinNameColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+  _numbersInputFieldWidth: 46
+  _textInputFieldWidth: 76
+  _inputFieldBorderWidth: 2.5
+  _inputFieldTextSize: 16
+  _inputFieldPadding: {x: 3, y: 5, z: 3, w: 5}
   _intPinUIData:
     _connectInputIcon: {fileID: 590932104, guid: d0c36480e44cf01418338f9db7381b3e, type: 3}
     _connectOutputIcon: {fileID: 629625693, guid: d0c36480e44cf01418338f9db7381b3e, type: 3}
-    _unconnectInputIcon: {fileID: 26860603, guid: d0c36480e44cf01418338f9db7381b3e, type: 3}
-    _unconnectOutputIcon: {fileID: -920614261, guid: d0c36480e44cf01418338f9db7381b3e, type: 3}
+    _unconnectInputIcon: {fileID: -920614261, guid: d0c36480e44cf01418338f9db7381b3e, type: 3}
+    _unconnectOutputIcon: {fileID: 26860603, guid: d0c36480e44cf01418338f9db7381b3e, type: 3}
     _pinWireColor: {r: 0, g: 0, b: 0.87058824, a: 1}
   _floatPinUIData:
     _connectInputIcon: {fileID: 311611330, guid: d0c36480e44cf01418338f9db7381b3e, type: 3}

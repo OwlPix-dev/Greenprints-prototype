@@ -111,7 +111,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _affiliationName: Math
-  _affiliationColor: {r: 0, g: 0.06766663, b: 0.5773585, a: 1}
+  _affiliationColor: {r: 0, g: 0.06766663, b: 0.7058824, a: 1}
 --- !u!114 &7701296977427289045
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146,6 +146,54 @@ MonoBehaviour:
   _nodeName: SubstractNumbers()
   _titleName: SubstractNumbers()
   _delayNextNode: 0.02
+--- !u!1 &2487434390280439470
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8535535128323021611}
+  - component: {fileID: 5774303192644348532}
+  m_Layer: 0
+  m_Name: Logic nodes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8535535128323021611
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2487434390280439470}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1739318025465664965}
+  - {fileID: 729912938988590217}
+  m_Father: {fileID: 229720705987705100}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5774303192644348532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2487434390280439470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdfd984ca3579624b8a32b0ec9b1213c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _affiliationName: Logic
+  _affiliationColor: {r: 0.7058824, g: 0, b: 0, a: 1}
 --- !u!1 &2777965238096209633
 GameObject:
   m_ObjectHideFlags: 0
@@ -159,6 +207,7 @@ GameObject:
   - component: {fileID: 392805097165419187}
   - component: {fileID: 4780320269849356713}
   - component: {fileID: 8705189258082246862}
+  - component: {fileID: 8161009846991404065}
   m_Layer: 0
   m_Name: Debug nodes
   m_TagString: Untagged
@@ -246,6 +295,108 @@ MonoBehaviour:
   _nodeName: Get1()
   _titleName: Get1()
   _delayNextNode: 0.02
+--- !u!114 &8161009846991404065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2777965238096209633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff601f91012047b47874fbc3c955e9dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IntToFloatNode
+  _greenprints: {fileID: 6222861601528658633}
+  _nodeAffiliation: {fileID: 6199417111467774578}
+  _nodeName: Convert()
+  _titleName: Convert()
+  _delayNextNode: 0.02
+--- !u!1 &3336873131716245359
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1739318025465664965}
+  - component: {fileID: 1563346165133315140}
+  - component: {fileID: 4646290330695753113}
+  - component: {fileID: 4351851778075046218}
+  m_Layer: 0
+  m_Name: Compare numbers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1739318025465664965
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3336873131716245359}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8535535128323021611}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1563346165133315140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3336873131716245359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03edcae25ff5aa24794e1e6b5b90fe48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompareNumbersEqualsNode
+  _greenprints: {fileID: 6222861601528658633}
+  _nodeAffiliation: {fileID: 5774303192644348532}
+  _nodeName: NumbersEquals()
+  _titleName: ==
+  _delayNextNode: 0.02
+--- !u!114 &4646290330695753113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3336873131716245359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 526091257f530e543a63006b79cc4cd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompareNumbersGreaterNode
+  _greenprints: {fileID: 6222861601528658633}
+  _nodeAffiliation: {fileID: 5774303192644348532}
+  _nodeName: NumbersGreater()
+  _titleName: '>'
+  _delayNextNode: 0.02
+--- !u!114 &4351851778075046218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3336873131716245359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1ec835b376e94349a497896bfedd360, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompareNumbersLesserNode
+  _greenprints: {fileID: 6222861601528658633}
+  _nodeAffiliation: {fileID: 5774303192644348532}
+  _nodeName: NumbersLesser()
+  _titleName: <
+  _delayNextNode: 0.02
 --- !u!1 &5144288929715835918
 GameObject:
   m_ObjectHideFlags: 0
@@ -294,10 +445,15 @@ MonoBehaviour:
   _availableNodes:
   - {fileID: 7701296977427289045}
   - {fileID: 6786051443897591346}
+  - {fileID: 1563346165133315140}
+  - {fileID: 4646290330695753113}
+  - {fileID: 4351851778075046218}
+  - {fileID: 4196061269645175843}
   - {fileID: 1931711842993097295}
   - {fileID: 392805097165419187}
   - {fileID: 4780320269849356713}
   - {fileID: 8705189258082246862}
+  - {fileID: 8161009846991404065}
   _pinsIconsData:
   - _connectInputIcon: {fileID: 2100510328, guid: d0c36480e44cf01418338f9db7381b3e, type: 3}
     _connectOutputIcon: {fileID: -1862011098, guid: d0c36480e44cf01418338f9db7381b3e, type: 3}
@@ -358,6 +514,55 @@ Transform:
   - {fileID: 4727585683697421697}
   m_Father: {fileID: 624488466836757045}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6738091232977952099
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 729912938988590217}
+  - component: {fileID: 4196061269645175843}
+  m_Layer: 0
+  m_Name: Control
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &729912938988590217
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6738091232977952099}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8535535128323021611}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4196061269645175843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6738091232977952099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09d4fac2e49731d439bd8b51c8c44b28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BranchNode
+  _greenprints: {fileID: 6222861601528658633}
+  _nodeAffiliation: {fileID: 5774303192644348532}
+  _nodeName: Condition()
+  _titleName: Condition()
+  _delayNextNode: 0.02
 --- !u!1 &8696125856578200353
 GameObject:
   m_ObjectHideFlags: 0
@@ -389,5 +594,6 @@ Transform:
   m_Children:
   - {fileID: 1408024174327448319}
   - {fileID: 3283760207503441462}
+  - {fileID: 8535535128323021611}
   m_Father: {fileID: 5087996504523314485}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

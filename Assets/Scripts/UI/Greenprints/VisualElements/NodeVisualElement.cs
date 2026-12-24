@@ -1,10 +1,10 @@
+using NewPowerSupply.Geenprints.Pins;
+using NewPowerSupply.UI;
+using NewPowerSupply.UI.UIGreenprints;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
-using NewPowerSupply.UI.UIGreenprints;
-using NewPowerSupply.Geenprints.Pins;
-using NewPowerSupply.UI;
 
 public class NodeVisualElement : VisualElement
 {
@@ -51,14 +51,14 @@ public class NodeVisualElement : VisualElement
 
             pin.PinContainer = pinContainer;
 
-            void SetPinIcon(GeometryChangedEvent evt)
+            void OnPinContainerGeometryChanged(GeometryChangedEvent evt)
             {
-                PinUIUtility.SetPinIcon(pin, uIData, valueTypesData);
+                PinUIUtility.ReconfigPinContainer(pin, uIData, valueTypesData);
 
-                pinContainer.UnregisterCallback<GeometryChangedEvent>(SetPinIcon);
+                pinContainer.UnregisterCallback<GeometryChangedEvent>(OnPinContainerGeometryChanged);
             }
 
-            pinContainer.RegisterCallback<GeometryChangedEvent>(SetPinIcon);
+            pinContainer.RegisterCallback<GeometryChangedEvent>(OnPinContainerGeometryChanged);
 
             string pinNameText = pin.PinName;
             VisualElement pinName = null;
@@ -78,8 +78,10 @@ public class NodeVisualElement : VisualElement
 
             void ConfigurePin(VisualElement container, params VisualElement[] pinContents)
             {
-                pinContainer.Add(pinContents[0]);
-                pinContainer.Add(pinContents[1]);
+                foreach (VisualElement pinContent in pinContents)
+                {
+                    pinContainer.Add(pinContent);
+                }
 
                 container.Add(pinContainer);
             }
@@ -112,7 +114,18 @@ public class NodeVisualElement : VisualElement
                     }
                 });
 
-                ConfigurePin(inputPinsContainer, pinIcon, pinName);
+                if (!pin.IsConnected() && pin is DataPin dataPin)
+                {
+                    BindableElement inputField = PinUIUtility.CreatePinInputField(dataPin.GreenprintsValueType, uIData, valueTypesData);
+
+                    ConfigurePin(inputPinsContainer, pinIcon, inputField, pinName);
+                }
+                else
+                {
+                    ConfigurePin(inputPinsContainer, pinIcon, pinName);
+                }
+
+                pinContainer.style.justifyContent = Justify.FlexStart;
             }
             else
             {
@@ -122,7 +135,7 @@ public class NodeVisualElement : VisualElement
                     {
                         Color wireColor = pin is DataPin dataPin ? dataPin.GreenprintsValueType.ValueColor : Color.white;
 
-                        Vector2 startPointPosition = DragAndDropUtility.GetCanvasPosition(
+                        Vector2 startPointPosition = DragAndDropUtility.ChangePositionFromScrollView(
                               pinIcon.worldBound.center
                             , Vector2.zero
                             , _greenprintsUIController.CanvasScroller
@@ -150,6 +163,8 @@ public class NodeVisualElement : VisualElement
                 });
 
                 ConfigurePin(outputPinsContainer, pinName, pinIcon);
+
+                pinContainer.style.justifyContent = Justify.FlexEnd;
             }
         }
 
